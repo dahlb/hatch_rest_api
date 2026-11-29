@@ -42,7 +42,6 @@ class IotDevice(ShadowClientSubscriberMixin):
     # (the Restores) rather than as a raw value (the Rests).
     _scale_white: bool = False
 
-    firmware_version: str | None = None
     volume: int = 0
 
     is_online: bool = False

@@ -19,7 +19,6 @@ _LOGGER = logging.getLogger(__name__)
 class RestPlus(ShadowClientSubscriberMixin):
     """Hatch Rest+ sound machine and night light."""
 
-    firmware_version: str | None = None
     audio_track: RestPlusAudioTrack | None = None
     volume: int = 0
 
