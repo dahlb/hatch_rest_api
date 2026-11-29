@@ -13,7 +13,6 @@ _LOGGER = logging.getLogger(__name__)
 class RestMini(ShadowClientSubscriberMixin):
     """Hatch Rest Mini sound machine."""
 
-    firmware_version: str | None = None
     is_online: bool | None = None
 
     audio_track: RestMiniAudioTrack | None = None

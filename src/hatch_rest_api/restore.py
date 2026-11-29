@@ -211,7 +211,6 @@ class Restore(ShadowClientSubscriberMixin):
     the device only holds the ids of the alarms it should load.
     """
 
-    firmware_version: str | None = None
     hardware_version: str | None = None
     is_online: bool = False
     rssi: int | None = None

@@ -44,6 +44,8 @@ class ShadowClientSubscriberMixin(CallbacksMixin):
     """
 
     document_version: int = -1
+    # Each device class parses it from its shadow (``deviceInfo.f``).
+    firmware_version: str | None = None
 
     if TYPE_CHECKING:
         # Implemented by every device subclass.
