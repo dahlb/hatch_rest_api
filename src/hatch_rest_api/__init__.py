@@ -1,5 +1,9 @@
 """Public package exports for the Hatch Rest API client."""
 
+# Must run before any module that imports awscrt.mqtt or awsiot; see _awscrt_compat.
+from . import _awscrt_compat  # noqa: F401
+
+# isort: split
 from .aws_http import AwsHttp
 from .const import (
     REST_BABY_AUDIO_TRACKS,
