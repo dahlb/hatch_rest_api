@@ -4,7 +4,8 @@
 
 | Name                                               |    Stmts |     Miss |   Branch |   BrPart |   Cover |   Missing |
 |--------------------------------------------------- | -------: | -------: | -------: | -------: | ------: | --------: |
-| src/hatch\_rest\_api/\_\_init\_\_.py               |       16 |        0 |        0 |        0 |    100% |           |
+| src/hatch\_rest\_api/\_\_init\_\_.py               |       17 |        0 |        0 |        0 |    100% |           |
+| src/hatch\_rest\_api/\_awscrt\_compat.py           |       21 |        0 |        4 |        0 |    100% |           |
 | src/hatch\_rest\_api/aws\_http.py                  |       26 |        0 |        2 |        0 |    100% |           |
 | src/hatch\_rest\_api/callbacks.py                  |       20 |        0 |        8 |        0 |    100% |           |
 | src/hatch\_rest\_api/const.py                      |      155 |        0 |        0 |        0 |    100% |           |
@@ -26,7 +27,7 @@
 | src/hatch\_rest\_api/util.py                       |       48 |        1 |       22 |        1 |     97% |        33 |
 | src/hatch\_rest\_api/util\_bootstrap.py            |      226 |       46 |       64 |       17 |     78% |114-115, 118, 123-\>125, 173, 247-249, 254, 259, 264, 269, 276, 302, 314, 326, 338, 374-377, 393-396, 468-481, 492-497, 499-542 |
 | src/hatch\_rest\_api/util\_http.py                 |       48 |        0 |        8 |        0 |    100% |           |
-| **TOTAL**                                          | **1939** |  **137** |  **486** |   **82** | **91%** |           |
+| **TOTAL**                                          | **1961** |  **137** |  **490** |   **82** | **91%** |           |
 
 
 ## Setup coverage badge
