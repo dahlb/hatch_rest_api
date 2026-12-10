@@ -15,7 +15,10 @@ license = "MIT"
 dependencies = [
     # 3.13.0 is the first aiohttp release with Python 3.14 wheels.
     "aiohttp>=3.13.0",
-    "awsiotsdk>=1.16.0",
+    # 0.38.3 is the awscrt that awsiotsdk 1.31.2 pins. From 0.37.0 on,
+    # ExponentialBackoffJitterMode lives in awscrt.io (see _awscrt_compat).
+    "awscrt>=0.38.3",
+    "awsiotsdk>=1.31.2",
 ]
 classifiers = [
     "Development Status :: 4 - Beta",
