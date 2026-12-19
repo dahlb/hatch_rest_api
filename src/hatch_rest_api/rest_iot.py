@@ -4,7 +4,7 @@ import contextlib
 import logging
 from typing import Any
 
-from .const import NO_SOUND_ID, RIoTAudioTrack
+from .const import RIoTAudioTrack
 from .iot_device import Clock24HourMixin, IotRestDevice
 from .util import convert_from_hex, convert_from_percentage, safely_get_json_value
 
@@ -94,22 +94,17 @@ class RestIot(Clock24HourMixin, IotRestDevice):
         if not self.is_light_on:
             self.turn_off()
             return
-        # Take manual control (a favorite would re-apply its own sound), keeping the light as it is.
-        self._update(
-            {
-                "current": {
-                    "srId": 0,
-                    "step": 0,
-                    "playing": "remote",
-                    "sound": {"id": NO_SOUND_ID, "mute": False, "until": "indefinite"},
-                    "color": {
-                        "id": self.color_id,
-                        "r": convert_from_hex(self.red),
-                        "g": convert_from_hex(self.green),
-                        "b": convert_from_hex(self.blue),
-                        "i": convert_from_percentage(self.brightness),
-                        "w": self.white,
-                    },
-                }
-            }
-        )
+        color = {
+            "id": self.color_id,
+            "r": convert_from_hex(self.red),
+            "g": convert_from_hex(self.green),
+            "b": convert_from_hex(self.blue),
+            "i": convert_from_percentage(self.brightness),
+            "w": self.white,
+        }
+        # A "remote" update with the no-sound id is acknowledged but doesn't stop
+        # playback on the Rest+ firmware (dahlb/ha_hatch#408): only "playing": "none"
+        # does. Stop everything, then re-light with no sound, as set_color does from
+        # "none". srId 0 takes manual control, so a favorite doesn't re-apply its sound.
+        self._update({"current": {"srId": 0, "step": 0, "playing": "none"}})
+        self._update({"current": {"srId": 0, "step": 0, "playing": "remote", "color": color}})

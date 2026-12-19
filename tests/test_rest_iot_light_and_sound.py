@@ -51,14 +51,18 @@ class TestLightAndSoundIndependent(unittest.TestCase):
         assert "playing" not in device.sent[0]["current"]
 
     def test_stop_sound_keeps_the_light_on(self) -> None:
-        """Stop sound keeps the light on."""
+        """Stop sound stops playback, then re-lights the light as it was."""
         for playing in ("remote", "routine"):
             device = rest_iot(playing, light_on=True, sound_on=True)
             device.stop_sound()
-            current = device.sent[0]["current"]
+            assert len(device.sent) == 2
+            # Only "playing": "none" stops the audio on the Rest+ (dahlb/ha_hatch#408).
+            assert device.sent[0] == {"current": {"srId": 0, "step": 0, "playing": "none"}}
+            current = device.sent[1]["current"]
             # Manual control, so a favorite doesn't re-apply its sound, and the light as it was.
+            assert current["srId"] == 0
             assert current["playing"] == "remote"
-            assert current["sound"]["id"] == NO_SOUND_ID
+            assert "sound" not in current
             assert current["color"]["id"] == CUSTOM_COLOR_ID
             assert current["color"]["r"] == convert_from_hex(255)
             assert current["color"]["i"] == convert_from_percentage(60)
